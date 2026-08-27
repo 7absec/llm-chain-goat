@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# App data (auto-created at runtime)
+data/*.db
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Flask
+instance/
+.env

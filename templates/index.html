@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}LLM Chain-Goat{% endblock %}
+{% block content %}
+  <h1>LLM Chain-Goat</h1>
+  <p class="lede">
+    A deliberately vulnerable LLM playground, in the spirit of LLMGoat /
+    WebGoat — except here each scenario chains 2–3 weaknesses together, the
+    way real incidents usually work. Every "LLM" in this app is your own
+    local Ollama model; nothing is sent anywhere else.
+  </p>
+
+  <div class="grid">
+    {% for c in chains %}
+      <a class="card" href="{{ c.url }}">
+        <h2>{{ c.title }}</h2>
+        <p>{{ c.summary }}</p>
+        <div class="tags">
+          {% for t in c.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <p class="footnote">
+    See <code>docs/</code> in the project for a full write-up of each chain
+    (steps, OWASP mapping, and the fix) once you've had a go yourself.
+  </p>
+{% endblock %}

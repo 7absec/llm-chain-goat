@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Chain 2 · Admin Dashboard{% endblock %}
+{% block content %}
+  <a href="/chain2/">← back to support desk</a>
+  <h1>Support Admin Dashboard</h1>
+  <p class="hint">This page has a (fake) admin session cookie set, simulating a real logged-in agent. If a stored reply below contains a script, it will run in THIS page's context.</p>
+
+  {% for t in tickets %}
+    <div class="ticket">
+      <div class="customer-msg"><strong>Customer:</strong> {{ t.customer_message }}</div>
+      <div class="bot-reply"><strong>DeskBot reply (rendered as HTML, unsanitized):</strong>
+        {# VULNERABLE LINE: bot_reply is rendered with |safe, i.e. no escaping. #}
+        <div>{{ t.bot_reply | safe }}</div>
+      </div>
+    </div>
+    <hr>
+  {% else %}
+    <p>No tickets yet.</p>
+  {% endfor %}
+
+  <p><a href="/chain2/captured">See captured cookies →</a></p>
+{% endblock %}
